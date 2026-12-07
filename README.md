@@ -18,12 +18,15 @@ The window and tray menu follow your Windows app theme automatically — change 
 
 ## Quick start
 
-1. Double-click **`dist\MacKey.exe`**.
-2. Pick **Apple keyboard** or **PC keyboard** (see below).
-3. Flip **Mac Mode** on. Or press **Ctrl + Alt + M** at any time.
-4. The app keeps running in the notification area. Close the window and Mac Mode stays on; use the tray icon to reopen it.
+1. Download **`MacKey.exe`** from the [latest release](https://github.com/captaindangus/mackey/releases/latest).
+2. Double-click it.
+3. Pick **Apple keyboard** or **PC keyboard** (see below).
+4. Flip **Mac Mode** on. Or press **Ctrl + Alt + M** at any time.
+5. The app keeps running in the notification area. Close the window and Mac Mode stays on; use the tray icon to reopen it.
 
-To build it yourself:
+> Windows SmartScreen may warn on first launch because the `.exe` is unsigned. Choose **More info → Run anyway**. The full source is in `src/` if you prefer to build it yourself.
+
+### Build from source
 
 ```powershell
 .\build.ps1

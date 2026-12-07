@@ -1,0 +1,41 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build
+        shell: pwsh
+        run: .\build.ps1
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $zip = "dist/MacKey-${{ github.ref_name }}-win-x64.zip"
+          Compress-Archive -Path dist/MacKey.exe -DestinationPath $zip -Force
+          $hash = (Get-FileHash dist/MacKey.exe -Algorithm SHA256).Hash.ToLower()
+          "$hash  MacKey.exe" | Out-File -FilePath dist/SHA256SUMS.txt -Encoding ascii
+          Write-Host "SHA256: $hash"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          gh release create "${{ github.ref_name }}" `
+            "dist/MacKey.exe" `
+            "dist/MacKey-${{ github.ref_name }}-win-x64.zip" `
+            "dist/SHA256SUMS.txt" `
+            --title "MacKey ${{ github.ref_name }}" `
+            --generate-notes
